@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disha Fit - لوحة التحكم الإدارية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FF8C42, #FF6B42);
+            padding: 1rem;
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 3rem 2rem;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .login-box h1 {
+            color: #FF8C42;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .login-box p {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #FF8C42;
+            box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.1);
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: #FF8C42;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #FF6B42;
+            transform: translateY(-2px);
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: none;
+            border-left: 4px solid #dc2626;
+        }
+
+        .sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(135deg, #FF8C42, #FF6B42);
+            color: white;
+            padding: 2rem 0;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-logo {
+            padding: 0 1.5rem 2rem;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-logo h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .sidebar-logo p {
+            opacity: 0.9;
+            font-size: 0.85rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin: 0;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-right: 4px solid transparent;
+            cursor: pointer;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255,255,255,0.1);
+            border-right-color: white;
+            padding-right: calc(1.5rem - 4px);
+        }
+
+        .logout-btn {
+            display: block;
+            margin-top: 2rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: calc(100% - 3rem);
+            margin-left: 1.5rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .main-content {
+            margin-right: 250px;
+            padding: 2rem;
+            display: none;
+        }
+
+        .main-content.active {
+            display: block;
+        }
+
+        .header {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: #FF8C42;
+            font-size: 2rem;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.5rem 1rem;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF8C42, #FF6B42);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-right: 4px solid;
+        }
+
+        .stat-card.blue {
+            border-right-color: #3b82f6;
+        }
+
+        .stat-card.green {
+            border-right-color: #10b981;
+        }
+
+        .stat-card.purple {
+            border-right-color: #8b5cf6;
+        }
+
+        .stat-card.orange {
+            border-right-color: #FF8C42;
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .search-bar {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-bar input,
+        .search-bar select {
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-family: 'Cairo', sans-serif;
+            flex: 1;
+            font-size: 0.95rem;
+        }
+
+        .search-bar input:focus,
+        .search-bar select:focus {
+            outline: none;
+            border-color: #FF8C42;
+            box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.1);
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f9fafb;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: right;
+            font-weight: 700;
+            color: #333;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tbody tr:hover {
+            background: #f9fafb;
+        }
+
+        .btn-secondary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #2563eb;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status.new {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status.processing {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status.completed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #FF8C42, #FF6B42);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .info-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-section h3 {
+            font-size: 1.2rem;
+            color: #FF8C42;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #FF8C42;
+            padding-bottom: 0.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .info-item {
+            background: #f9fafb;
+            padding: 0.75rem;
+            border-radius: 6px;
+        }
+
+        .info-item strong {
+            display: block;
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-item p {
+            color: #666;
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #FF8C42;
+            box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            border-top: 2px solid #e5e7eb;
+            background: #f9fafb;
+        }
+
+        .modal-footer button {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+        }
+
+        .success-message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            border-left: 4px solid #10b981;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main-content {
+                margin-right: 200px;
+                padding: 1rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sidebar {
+                width: 150px;
+                padding: 1rem 0;
+            }
+
+            .main-content {
+                margin-right: 150px;
+            }
+
+            .sidebar-menu a {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-box">
+            <h1>💪 Disha Fit</h1>
+            <p>لوحة التحكم الإدارية</p>
+            <div class="error-message" id="errorMessage"></div>
+            <form onsubmit="login(event)">
+                <div class="form-group">
+                    <label>🔐 كلمة المرور</label>
+                    <input type="password" id="passwordInput" placeholder="أدخل كلمة المرور" required>
+                </div>
+                <button type="submit" class="btn btn-primary">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardScreen" style="display: none;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-logo">
+                <h2>💪 Disha Fit</h2>
+                <p>لوحة التحكم</p>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a class="menu-link active" data-page="dashboard" onclick="showPage('dashboard')">📊 لوحة التحكم</a></li>
+                <li><a class="menu-link" data-page="orders" onclick="showPage('orders')">📋 الطلبات</a></li>
+                <li><a class="menu-link" data-page="clients" onclick="showPage('clients')">👥 العملاء</a></li>
+                <li><a class="menu-link" data-page="analytics" onclick="showPage('analytics')">📈 الإحصائيات</a></li>
+                <li><a class="menu-link" data-page="settings" onclick="showPage('settings')">⚙️ الإعدادات</a></li>
+            </ul>
+            <button class="logout-btn" onclick="logout()">🚪 تسجيل الخروج</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content active">
+            <!-- Header -->
+            <div class="header">
+                <h1>🎯 لوحة تحكم Disha Fit</h1>
+                <div class="header-right">
+                    <div class="user-profile">
+                        <div class="user-avatar">ك</div>
+                        <div>
+                            <p style="margin: 0; font-weight: 600;">كابتن مصطفى</p>
+                            <p style="margin: 0; font-size: 0.85rem; opacity: 0.8;">مدير النظام</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Page -->
+            <div class="page active" id="dashboard">
+                <div class="stats">
+                    <div class="stat-card blue">
+                        <h3>إجمالي الطلبات</h3>
+                        <div class="number" id="totalOrders">0</div>
+                    </div>
+                    <div class="stat-card green">
+                        <h3>إجمالي الإيرادات</h3>
+                        <div class="number" id="totalRevenue">0 ج.م</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <h3>الطلبات الجديدة</h3>
+                        <div class="number" id="newOrders">0</div>
+                    </div>
+                    <div class="stat-card orange">
+                        <h3>معدل الرضا</h3>
+                        <div class="number">98%</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>الهاتف</th>
+                                <th>الباقة</th>
+                                <th>السعر</th>
+                                <th>الحالة</th>
+                                <th>الإجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboardTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Page -->
+            <div class="page" id="orders">
+                <div class="search-bar">
+                    <input type="text" id="searchOrders" placeholder="ابحث عن العميل...">
+                    <select id="filterStatus">
+                        <option value="">جميع الحالات</option>
+                        <option value="جديد">جديد</option>
+                        <option value="معالج">معالج</option>
+                        <option value="مكتمل">مكتمل</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>الهاتف</th>
+                                <th>الباقة</th>
+                                <th>السعر</th>
+                                <th>الحالة</th>
+                                <th>الإجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Clients Page -->
+            <div class="page" id="clients">
+                <div class="search-bar">
+                    <input type="text" id="searchClients" placeholder="ابحث عن العميل...">
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>الهاتف</th>
+                                <th>البريد</th>
+                                <th>الهدف</th>
+                                <th>الإجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientsTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Analytics Page -->
+            <div class="page" id="analytics">
+                <div class="stats">
+                    <div class="stat-card blue">
+                        <h3>الطلبات بالشهر</h3>
+                        <div class="number">45</div>
+                    </div>
+                    <div class="stat-card green">
+                        <h3>الإيرادات بالشهر</h3>
+                        <div class="number">67,455 ج.م</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <h3>متوسط الطلب</h3>
+                        <div class="number">1,500 ج.م</div>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 2rem; border-radius: 8px; margin-top: 2rem; text-align: center; color: #999;">
+                    📊 الرسوم البيانية قريباً...
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page" id="settings">
+                <div class="table-container" style="padding: 2rem;">
+                    <h2 style="color: #FF8C42; margin-bottom: 1.5rem;">⚙️ الإعدادات</h2>
+                    <div class="success-message" id="successMessage">✅ تم تحديث الإعدادات بنجاح</div>
+                    
+                    <div class="form-group">
+                        <label>اسم التطبيق</label>
+                        <input type="text" value="Disha Fit" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>رقم الحساب البنكي</label>
+                        <input type="text" value="01270247394" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="emailInput" value="info@dishafit.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="phoneInput" value="01270247394">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="saveSettings()" style="margin-top: 1rem; margin-bottom: 2rem;">💾 حفظ التغييرات</button>
+
+                    <hr style="margin: 2rem 0; border: none; border-top: 2px solid #e5e7eb;">
+
+                    <h3 style="color: #FF8C42; margin-bottom: 1.5rem;">🔐 تغيير كلمة المرور</h3>
+
+                    <div class="form-group">
+                        <label>كلمة المرور الحالية</label>
+                        <input type="password" id="currentPassword" placeholder="أدخل كلمة المرور الحالية">
+                    </div>
+
+                    <div class="form-group">
+                        <label>كلمة المرور الجديدة</label>
+                        <input type="password" id="newPassword" placeholder="أدخل كلمة المرور الجديدة">
+                    </div>
+
+                    <div class="form-group">
+                        <label>تأكيد كلمة المرور الجديدة</label>
+                        <input type="password" id="confirmPassword" placeholder="أكد كلمة المرور الجديدة">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="changePassword()">🔑 تحديث كلمة المرور</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تفاصيل الطلب</h2>
+                <button class="close-btn" onclick="closeOrderModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="orderModalBody">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="deleteOrder()">🗑️ حذف</button>
+                <button class="btn btn-secondary" onclick="closeOrderModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+<script>
+        let adminPassword = '1234'; // القيمة الافتراضية
+        let allOrders = [];
+        let previousOrderCount = 0;
+        const API_URL = 'http://localhost:5000/api';
+        
+        // جلب كلمة المرور من السيرفر
+        async function loadAdminPassword() {
+            try {
+                const response = await fetch(`${API_URL}/config/password`);
+                if (response.ok) {
+                    const data = await response.json();
+                    adminPassword = data.password;
+                }
+            } catch (err) {
+                console.log('تحذير: استخدام كلمة المرور الافتراضية');
+            }
+        }
+
+        let currentOrderId = null;
+
+        function login(event) {
+            event.preventDefault();
+            const password = document.getElementById('passwordInput').value;
+            const errorMsg = document.getElementById('errorMessage');
+
+            if (password === adminPassword) {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('dashboardScreen').style.display = 'block';
+                loadAdminPassword();
+                fetchOrders();
+                startAutoUpdate(); // بدء التحديث التلقائي
+            } else {
+                errorMsg.textContent = '❌ كلمة المرور غير صحيحة';
+                errorMsg.style.display = 'block';
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+
+        function logout() {
+            if (confirm('هل تريد تسجيل الخروج؟')) {
+                document.getElementById('loginScreen').style.display = 'flex';
+                document.getElementById('dashboardScreen').style.display = 'none';
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('errorMessage').style.display = 'none';
+                stopAutoUpdate(); // إيقاف التحديث التلقائي
+            }
+        }
+
+        function changePassword() {
+            const current = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+
+            if (!current || !newPass || !confirmPass) {
+                alert('⚠️ يرجى ملء جميع الحقول');
+                return;
+            }
+
+            if (current !== adminPassword) {
+                alert('❌ كلمة المرور الحالية غير صحيحة');
+                return;
+            }
+
+            if (newPass !== confirmPass) {
+                alert('❌ كلمات المرور الجديدة غير متطابقة');
+                return;
+            }
+
+            if (newPass.length < 4) {
+                alert('⚠️ كلمة المرور يجب أن تكون 4 أحرف على الأقل');
+                return;
+            }
+
+            adminPassword = newPass;
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            alert('✅ تم تحديث كلمة المرور بنجاح');
+        }
+
+        function saveSettings() {
+            const successMsg = document.getElementById('successMessage');
+            successMsg.style.display = 'block';
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+        }
+
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            document.getElementById(pageName).classList.add('active');
+
+            document.querySelectorAll('.menu-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageName) {
+                    link.classList.add('active');
+                }
+            });
+
+            if (pageName === 'dashboard') {
+                renderDashboard();
+            } else if (pageName === 'orders') {
+                renderOrders();
+            } else if (pageName === 'clients') {
+                renderClients();
+            }
+        }
+
+        // جلب الطلبات من السيرفر
+        async function fetchOrders() {
+            try {
+                const response = await fetch(`${API_URL}/orders`);
+                if (!response.ok) throw new Error('خطأ في تحميل البيانات');
+                
+                const newOrders = await response.json();
+                
+                // التحقق من الطلبات الجديدة
+                if (newOrders.length > previousOrderCount) {
+                    showNewOrderNotification(newOrders.length - previousOrderCount);
+                    previousOrderCount = newOrders.length;
+                }
+                
+                allOrders = newOrders;
+                updateStats();
+                updateCurrentPage();
+                
+            } catch (err) {
+                console.error('❌ خطأ في جلب الطلبات:', err);
+            }
+        }
+
+        // تحديث الصفحة النشطة حاليًا
+        function updateCurrentPage() {
+            const activePage = document.querySelector('.page.active');
+            if (!activePage) return;
+            
+            if (activePage.id === 'dashboard') {
+                renderDashboard();
+            } else if (activePage.id === 'orders') {
+                renderOrders();
+            } else if (activePage.id === 'clients') {
+                renderClients();
+            }
+        }
+
+        // إشعار الطلبات الجديدة
+        function showNewOrderNotification(count) {
+            // صوت الإشعار
+            playNotificationSound();
+            
+            // رسالة الإشعار
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #4CAF50, #45a049);
+                color: white;
+                padding: 20px 30px;
+                border-radius: 8px;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideIn 0.5s ease;
+                font-weight: 600;
+                font-size: 16px;
+            `;
+            notification.innerHTML = `🔔 طلب جديد! (+${count})`;
+            document.body.appendChild(notification);
+            
+            // إزالة الإشعار بعد 5 ثواني
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.5s ease';
+                setTimeout(() => notification.remove(), 500);
+            }, 5000);
+        }
+
+        // تشغيل صوت الإشعار
+        function playNotificationSound() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+
+        // متغير المؤقت التلقائي
+        let autoUpdateInterval = null;
+
+        // بدء التحديث التلقائي
+        function startAutoUpdate() {
+            // تحديث فوري عند البدء
+            fetchOrders();
+            
+            // تحديث كل 5 ثواني
+            autoUpdateInterval = setInterval(() => {
+                fetchOrders();
+            }, 5000);
+            
+            console.log('✅ بدء التحديث التلقائي للطلبات');
+        }
+
+        // إيقاف التحديث التلقائي
+        function stopAutoUpdate() {
+            if (autoUpdateInterval) {
+                clearInterval(autoUpdateInterval);
+                autoUpdateInterval = null;
+                console.log('⛔ إيقاف التحديث التلقائي');
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('totalOrders').textContent = allOrders.length;
+            document.getElementById('totalRevenue').textContent = allOrders.reduce((sum, o) => sum + o.price, 0).toLocaleString() + ' ج.م';
+            document.getElementById('newOrders').textContent = allOrders.filter(o => o.status === 'جديد').length;
+        }
+
+        function renderDashboard() {
+            updateStats();
+            const tbody = document.getElementById('dashboardTable');
+            tbody.innerHTML = allOrders.slice(0, 5).map(order => `
+                <tr>
+                    <td><strong>${order.name}</strong></td>
+                    <td>${order.phone}</td>
+                    <td>${order.package}</td>
+                    <td><span style="color: #FF8C42; font-weight: bold;">${order.price} ج.م</span></td>
+                    <td><span class="status ${order.status === 'جديد' ? 'new' : order.status === 'معالج' ? 'processing' : 'completed'}">${order.status}</span></td>
+                    <td><button class="btn btn-secondary" onclick="openOrderModal(${order.id})">عرض</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderOrders() {
+            const searchTerm = document.getElementById('searchOrders').value.toLowerCase();
+            const filterStatus = document.getElementById('filterStatus').value;
+
+            const filtered = allOrders.filter(order => {
+                const matchSearch = order.name.toLowerCase().includes(searchTerm);
+                const matchStatus = !filterStatus || order.status === filterStatus;
+                return matchSearch && matchStatus;
+            });
+
+            const tbody = document.getElementById('ordersTable');
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem; color: #999;">لا توجد طلبات</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(order => `
+                <tr>
+                    <td><strong>${order.name}</strong></td>
+                    <td>${order.phone}</td>
+                    <td>${order.package}</td>
+                    <td><span style="color: #FF8C42; font-weight: bold;">${order.price} ج.م</span></td>
+                    <td><span class="status ${order.status === 'جديد' ? 'new' : order.status === 'معالج' ? 'processing' : 'completed'}">${order.status}</span></td>
+                    <td><button class="btn btn-secondary" onclick="openOrderModal(${order.id})">عرض</button></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderClients() {
+            const searchTerm = document.getElementById('searchClients').value.toLowerCase();
+
+            const filtered = allOrders.filter(order => 
+                order.name.toLowerCase().includes(searchTerm)
+            );
+
+            const tbody = document.getElementById('clientsTable');
+            tbody.innerHTML = filtered.map(order => `
+                <tr>
+                    <td><strong>${order.name}</strong></td>
+                    <td>${order.phone}</td>
+                    <td>${order.email || '-'}</td>
+                    <td>${order.goal}</td>
+                    <td><button class="btn btn-secondary" onclick="openOrderModal(${order.id})">عرض</button></td>
+                </tr>
+            `).join('');
+        }
+
+        // فتح Modal مع الصور
+        async function openOrderModal(orderId) {
+            currentOrderId = orderId;
+            const order = allOrders.find(o => o.id === orderId);
+            if (!order) return;
+
+            const modalBody = document.getElementById('orderModalBody');
+            
+            try {
+                const response = await fetch(`${API_URL}/orders/${orderId}`);
+                const fullOrder = await response.json();
+                
+                modalBody.innerHTML = `
+                    <div class="info-section">
+                        <h3>👤 البيانات الشخصية</h3>
+                        <div class="info-grid">
+                            <div class="info-item"><strong>الاسم:</strong><p>${fullOrder.name}</p></div>
+                            <div class="info-item"><strong>الهاتف:</strong><p>${fullOrder.phone}</p></div>
+                            <div class="info-item"><strong>البريد:</strong><p>${fullOrder.email || '-'}</p></div>
+                            <div class="info-item"><strong>الباقة:</strong><p>${fullOrder.package}</p></div>
+                            <div class="info-item"><strong>السعر:</strong><p style="color: #FF8C42; font-weight: bold;">${fullOrder.price} ج.م</p></div>
+                            <div class="info-item"><strong>الحالة:</strong><p>${fullOrder.status}</p></div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>⚕️ البيانات الصحية</h3>
+                        <div class="info-grid">
+                            <div class="info-item"><strong>الوزن:</strong><p>${fullOrder.weight || '-'} كجم</p></div>
+                            <div class="info-item"><strong>الطول:</strong><p>${fullOrder.height || '-'} سم</p></div>
+                            <div class="info-item"><strong>الهدف:</strong><p>${fullOrder.goal}</p></div>
+                            <div class="info-item"><strong>أيام التدريب:</strong><p>${fullOrder.training_days}</p></div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>💼 نمط الحياة</h3>
+                        <div style="background: #f9fafb; padding: 1rem; border-radius: 6px; color: #666;">
+                            ${fullOrder.work_nature}
+                        </div>
+                    </div>
+
+                    ${fullOrder.medical_conditions && fullOrder.medical_conditions !== 'لا توجد' ? `
+                        <div class="info-section">
+                            <h3>🏥 الحالات الطبية</h3>
+                            <div style="background: #fee2e2; border-left: 4px solid #dc2626; padding: 1rem; border-radius: 6px; color: #991b1b;">
+                                ${fullOrder.medical_conditions}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div class="info-section">
+                        <h3>📸 الصور المرسلة</h3>
+                        
+                        ${fullOrder.image_body ? `
+                            <div style="margin-bottom: 1.5rem;">
+                                <p style="font-weight: 600; margin-bottom: 0.75rem;">✅ صورة الجسم:</p>
+                                <img src="${fullOrder.image_body}" alt="صورة الجسم" style="width: 100%; max-width: 300px; border-radius: 8px; border: 2px solid #FF8C42; cursor: pointer;" onclick="openImageModal('${fullOrder.image_body}', 'صورة الجسم')">
+                            </div>
+                        ` : '<p style="color: #FF6B6B;">❌ لا توجد صورة جسم</p>'}
+
+                        ${fullOrder.image_payment ? `
+                            <div style="margin-bottom: 1.5rem;">
+                                <p style="font-weight: 600; margin-bottom: 0.75rem;">✅ إثبات التحويل:</p>
+                                <img src="${fullOrder.image_payment}" alt="إثبات التحويل" style="width: 100%; max-width: 300px; border-radius: 8px; border: 2px solid #10b981; cursor: pointer;" onclick="openImageModal('${fullOrder.image_payment}', 'إثبات التحويل')">
+                            </div>
+                        ` : '<p style="color: #FF6B6B;">❌ لا يوجد إثبات تحويل</p>'}
+
+                        ${fullOrder.inbody_image ? `
+                            <div>
+                                <p style="font-weight: 600; margin-bottom: 0.75rem;">✅ صورة In Body:</p>
+                                <img src="${fullOrder.inbody_image}" alt="صورة In Body" style="width: 100%; max-width: 300px; border-radius: 8px; border: 2px solid #3b82f6; cursor: pointer;" onclick="openImageModal('${fullOrder.inbody_image}', 'صورة In Body')">
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                
+            } catch (err) {
+                console.error('❌ خطأ في جلب الطلب:', err);
+                modalBody.innerHTML = '<p style="color: red;">❌ خطأ في تحميل بيانات الطلب</p>';
+            }
+
+            document.getElementById('orderModal').classList.add('active');
+        }
+
+        // فتح الصورة بحجم أكبر
+        function openImageModal(imageSrc, title) {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0,0,0,0.9);
+                z-index: 3000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+            `;
+            
+            modal.innerHTML = `
+                <div style="position: relative; max-width: 90vw; max-height: 90vh;">
+                    <button onclick="this.parentElement.parentElement.remove()" style="position: absolute; top: -40px; right: 0; background: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 24px; color: #333;">×</button>
+                    <img src="${imageSrc}" alt="${title}" style="width: 100%; height: auto; border-radius: 8px;">
+                    <p style="color: white; text-align: center; margin-top: 15px; font-weight: 600;">${title}</p>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            modal.onclick = (e) => {
+                if (e.target === modal) modal.remove();
+            };
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('active');
+            currentOrderId = null;
+        }
+
+        async function deleteOrder() {
+            if (!currentOrderId || !confirm('هل تريد حذف هذا الطلب؟')) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/orders/${currentOrderId}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    allOrders = allOrders.filter(o => o.id !== currentOrderId);
+                    closeOrderModal();
+                    updateCurrentPage();
+                    alert('✅ تم حذف الطلب بنجاح');
+                }
+            } catch (err) {
+                console.error('❌ خطأ:', err);
+                alert('❌ خطأ في حذف الطلب');
+            }
+        }
+
+        document.getElementById('searchOrders').addEventListener('input', renderOrders);
+        document.getElementById('filterStatus').addEventListener('change', renderOrders);
+        document.getElementById('searchClients').addEventListener('input', renderClients);
+
+        document.getElementById('orderModal').addEventListener('click', (e) => {
+            if (e.target.id === 'orderModal') closeOrderModal();
+        });
+
+        window.addEventListener('load', () => {
+            loadAdminPassword();
+            fetchOrders().then(() => {
+                updateStats();
+                renderDashboard();
+            });
+        });
+
+        // إضافة أنماط الإشعار
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+</script>
